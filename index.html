@@ -1,1447 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta
-    name="description"
-    content="Shine R Mathew — BSc Nursing student exploring AI, technology, creative projects and digital creation."
-  >
-
-  <meta name="author" content="Shine R Mathew">
-
-  <title>Shine R Mathew — Nursing × AI × Technology</title>
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shine R Mathew — Nursing student, builder</title>
+<meta name="description" content="Shine R Mathew, B.Sc. Nursing student building websites, bots and AI projects.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="author" content="Shine R Mathew">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shine R Mathew | Nursing student, builder">
+<meta property="og:description" content="B.Sc. Nursing student building websites, Telegram bots and AI projects. Play a few games, leave a note, send a brief.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07090D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600&family=Caveat:wght@600;700&family=Permanent+Marker&family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@300;400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.seen){document.documentElement.className='seen'}else{sessionStorage.seen=1;document.documentElement.className='iw';setTimeout(function(){document.documentElement.classList.remove('iw')},16000)}}catch(e){}
+try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|cine)$/.test(th))document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
+<div id="loader" class="vid"><video id="iv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline preload="auto"></video><canvas id="ia" width="480" height="854" aria-hidden="true" hidden></canvas><div class="lt"><span>Shine R Mathew</span><i></i><small id="pc">0%</small></div><button type="button" class="lb" id="skip">Skip &rsaquo;</button></div>
 
-  <!-- =====================================================
-       HEADER
-  ====================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="toon" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.45"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncG type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncB type="discrete" tableValues="0 .22 .44 .66 .88 1"/></feComponentTransfer></filter></svg>
+<div id="bar"></div>
+<header><div class="wrap"><b>Shine R Mathew</b>
+<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#play">Play</a><a href="#gossip">Gossip</a><a href="#contact">Contact</a></nav></div></header>
 
-  <header class="header" id="siteHeader">
+<main>
+<section class="hero">
+ <div class="stk s1" aria-hidden="true">+</div><div class="stk s2" aria-hidden="true">&lt;/&gt;</div><div class="stk s3" aria-hidden="true">JS</div><div class="stk s4" aria-hidden="true">AI</div><div class="stk s5" aria-hidden="true">&#128161;</div>
+ <div class="ghost" aria-hidden="true">PORTFOLIO</div>
+ <div class="art" id="art"><canvas id="orb" aria-hidden="true"></canvas><img class="me" id="me" src="assets/img/hero.jpg" alt="Shine R Mathew" width="640" height="800" fetchpriority="high"><div class="mon"><div class="tools"><button type="button" class="tb" id="thb" aria-label="Change colour theme"><i></i><span id="thn">Sunny</span></button><button type="button" class="tb" id="rpb">Replay</button><button type="button" class="tb" id="pab" aria-haspopup="dialog">Jump</button></div><span class="hr" id="hrb">♥ <b id="hr">72</b> bpm</span></div><div class="pt">PT · SHINE R MATHEW · BUILDING</div><canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="swap" id="swap">Show photo</button></div>
+ <div class="wrap">
+  <div class="welc"><span>Welcome to my</span><b>Portfolio.</b></div>
+  <span class="badge"><i></i>8th Sem B.Sc. Nursing · Open to builds</span>
+  <h1><span class="ln" style="--n:0"><span>Nursing student</span></span><span class="ln" style="--n:1"><span>by training.</span></span><span class="ln" style="--n:2"><span>Builder by habit.</span></span></h1>
+  <p>I'm in my 8th semester of B.Sc. Nursing at CSI CON Karakonam. I build websites, Telegram bots and AI projects on the side.</p>
+  <div class="cta"><a class="btn main" href="#projects">See what I've built</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+</section>
 
-    <a href="#home" class="logo" aria-label="Shine home">
-      SHINE<span>.</span>
-    </a>
+<div class="peekwrap" aria-hidden="true"><svg class="peek" viewBox="0 0 140 110"><g stroke="#161616" stroke-width="4" stroke-linejoin="round"><path d="M24 78C12 34 38 4 72 6c34-2 58 28 46 72z" fill="#161616"/><path d="M30 80c0-30 18-38 41-38s41 8 41 38v30H30z" fill="#F2B27A"/><path d="M26 66c14-28 34-12 46-28 12 16 34-2 44 28-14-10-30-8-44-22-14 14-30 12-46 22z" fill="#161616"/><circle cx="54" cy="76" r="12" fill="#fff"/><circle cx="90" cy="76" r="12" fill="#fff"/></g><circle class="pu" cx="54" cy="76" r="5.5" fill="#161616"/><circle class="pu" cx="90" cy="76" r="5.5" fill="#161616"/><path d="M40 62l22 6M104 62l-22 6" stroke="#161616" stroke-width="5" stroke-linecap="round"/><g fill="#F2B27A" stroke="#161616" stroke-width="4"><rect x="10" y="92" width="14" height="24" rx="7"/><rect x="26" y="96" width="14" height="22" rx="7"/><rect x="42" y="98" width="14" height="20" rx="7"/><rect x="88" y="98" width="14" height="20" rx="7"/><rect x="104" y="96" width="14" height="22" rx="7"/><rect x="120" y="92" width="14" height="24" rx="7"/></g></svg></div>
+<div class="tick" aria-hidden="true"><div class="track" id="track"><span>Websites</span><span>AI tools</span><span>Prompt design</span><span>AI video</span><span>Telegram bots</span><span>App experiments</span></div></div>
 
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#interactions">Interactive</a>
-      <a href="#projects">Projects</a>
-      <a href="#ai-creations">AI Creations</a>
-      <a href="#journey">Journey</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<section id="about"><div class="wrap about">
+ <div class="photo rv-photo" id="photo"><img src="assets/img/about.jpg" alt="Shine R Mathew standing in front of a garden sculpture" width="720" height="900" loading="lazy"><div class="pix" id="pix"></div></div>
+ <div>
+  <h2 class="rv"><span>Nursing is the training. Curiosity is the habit.</span></h2>
+  <p>I like understanding how things work, so I keep ending up in technology: apps, websites, bots, AI and prompt design.</p>
+  <p>I'm not an expert in all of it. I learn by building something real and fixing what breaks.</p>
+ </div>
+</div></section>
 
-    <button
-      class="menu-button"
-      id="menuButton"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobileMenu"
-      type="button"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+<section><div class="wrap">
+ <h2 class="rv"><span>What I build with</span></h2>
+ <div class="grid">
+  <div><h3>Websites</h3><p>HTML, CSS and JavaScript. Responsive pages with interaction built in.</p></div>
+  <div><h3>AI tools</h3><p>Generative AI for chat, images and creative workflows.</p></div>
+  <div><h3>Prompt design</h3><p>Directing AI with clear prompts to get consistent results.</p></div>
+  <div><h3>AI video</h3><p>Characters, stories and cinematic scenes made with generative AI.</p></div>
+  <div><h3>Telegram bots</h3><p>Small tools that do one useful thing, like identifying a song.</p></div>
+  <div><h3>App experiments</h3><p>App ideas, coding, and taking apps apart to see how they work.</p></div>
+ </div>
+ <div class="es">
+  <div><h3>Education</h3><p><b>B.Sc. Nursing</b><br>CSI CON Karakonam · 8th semester</p></div>
+  <div><h3>Skills</h3><div class="sk"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Mobile-first design</span><span>Telegram bots</span><span>Generative AI</span><span>Prompt design</span><span>AI video</span><span>Netlify</span><span>GitHub Pages</span></div></div>
+ </div>
+</div></section>
 
-  </header>
+<section id="projects"><div class="wrap">
+ <h2 class="rv"><span>Handover: my projects</span></h2>
+ <p class="sbh">Each project in SBAR, the format nurses use to hand a patient over: Situation, Background, Assessment, Recommendation.</p>
+ <div class="cards">
+  <a class="card tilt" href="https://scilentwacher.github.io/rosiee-ai/"><div class="vis v1"><b>Rosiee AI</b></div><div class="cb"><div class="nm"><span>01</span><span class="chips"><em>AI</em><em>Chat</em></span></div><h3>Rosiee AI</h3><div class="sb"><p><b>S</b>Good AI chat tools are often paywalled or need sign-ups.</p><p><b>B</b>I wanted my own, and built it entirely on a phone.</p><p><b>A</b>A live chat page powered by a free model.</p><p><b>R</b>Open it and ask anything.</p></div><span class="tag">Live · Open chat ↗</span></div></a>
+  <a class="card tilt" href="https://srivo.netlify.app"><div class="vis v2"><b>SRIVO</b></div><div class="cb"><div class="nm"><span>02</span><span class="chips"><em>Web</em><em>E-commerce</em></span></div><h3>SRIVO</h3><div class="sb"><p><b>S</b>College students want stylish watches at fair prices.</p><p><b>B</b>I sell from my own stock, with free shipping in Kerala.</p><p><b>A</b>A storefront with an owner login to manage products.</p><p><b>R</b>Browse the collection.</p></div><span class="tag">Live · Visit store ↗</span></div></a>
+  <a class="card tilt" href="https://t.me/SRMMODZ"><div class="vis v3"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="cb"><div class="nm"><span>03</span><span class="chips"><em>Telegram</em><em>Bot</em></span></div><h3>SRM_MODZ</h3><div class="sb"><p><b>S</b>Finding out what song is playing takes too many steps.</p><p><b>B</b>Telegram is where people already chat.</p><p><b>A</b>A bot that recognises music in one message.</p><p><b>R</b>Try it on Telegram.</p></div><span class="tag">Live · Open Telegram ↗</span></div></a>
+ </div>
+</div></section>
 
+<section><div class="wrap">
+ <h2 class="rv"><span>Nurse. Builder. Creator.</span></h2>
+ <canvas id="dots" aria-label="Interactive dots spelling Nurse, Builder and Creator in turn"></canvas>
+ <p class="hint">Touch the dots to scatter them. Tap to change the word.</p>
+</div></section>
 
-  <!-- =====================================================
-       MOBILE / TABLET MENU
-  ====================================================== -->
+<section id="play"><div class="wrap">
+ <h2 class="rv"><span>Play</span></h2>
+ <div class="tabs" role="group" aria-label="Games"><button type="button" class="on" data-g="puz" aria-pressed="true">Photo puzzle</button><button type="button" data-g="ttt" aria-pressed="false">Tic Tac Toe</button><button type="button" data-g="mole" aria-pressed="false">Whack-a-Mole</button><button type="button" data-g="rt" aria-pressed="false">Reaction timer</button><button type="button" data-g="g48" aria-pressed="false">2048</button><button type="button" data-g="sud" aria-pressed="false">Sudoku</button><button type="button" data-g="mem" aria-pressed="false">Memory match</button></div>
 
-  <div class="mobile-menu" id="mobileMenu">
+ <div class="game on" id="g-puz">
+  <h3>Photo puzzle</h3><p>Pick a puzzle type and a picture, then put it back together. Hold <b>Peek</b> to see the answer.</p>
+  <div class="pzrow" id="pz-modes"><button type="button" class="pzp on" data-m="swap">Tap to swap</button><button type="button" class="pzp" data-m="rotate">Tap to rotate</button><button type="button" class="pzp" data-m="rings">Rings</button><button type="button" class="pzp" data-m="strips">Strips</button><button type="button" class="pzp" data-m="scratch">Scratch reveal</button></div>
+  <div class="pzrow" id="pz-imgs"><button type="button" class="pzp on" data-k="me">My photo</button><button type="button" class="pzp" data-k="garden">Garden</button><button type="button" class="pzp" data-k="pix">Pixel me</button><button type="button" class="pzp" data-k="p0">Bold poster</button><button type="button" class="pzp" data-k="p1">Geo portrait</button><button type="button" class="pzp" data-k="p2">Color grid</button><button type="button" class="pzp" data-k="a0">Neo portrait</button><button type="button" class="pzp" data-k="a1">Studio desk</button><button type="button" class="pzp" data-k="a2">Geo poster</button><label class="pzp pzup">+ Upload photo<input id="pz-up" type="file" accept="image/*" hidden></label></div>
 
-    <div class="mobile-menu-inner">
-
-      <span class="mobile-menu-kicker">
-        NAVIGATION
-      </span>
-
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#interactions">Interactive</a>
-      <a href="#projects">Projects</a>
-      <a href="#ai-creations">AI Creations</a>
-      <a href="#journey">Journey</a>
-      <a href="#contact">Contact</a>
-
-    </div>
-
+  <div id="pz-tile">
+   <div class="pzrow pzbar"><span class="pzpill">Moves: <b id="pzt-move-count">0</b></span><span class="pzpill">Placed: <b id="pzt-progress-count">0 / 16</b></span><button type="button" id="pzt-btn-grid-size" class="pzp">4×4</button><button type="button" id="pzt-btn-autolock" class="pzp neo-pill-green">Auto-Lock: On</button><button type="button" id="pzt-btn-peek" class="pzp">Hold to peek</button><button type="button" id="pzt-btn-shuffle" class="pzp">Shuffle again</button></div>
+   <div class="pzs"><div id="pzt-board" class="board-frame"><div id="pzt-peek-overlay" class="full-image-overlay"></div></div>
+    <div id="pzt-win-modal" class="hidden"><div class="pzwb"><div class="pzbadge">PUZZLE SOLVED!</div><h4>Nailed it!</h4><p>You completed the <b id="pzt-win-mode-label">Tap-to-Swap</b> puzzle in <b id="pzt-win-moves">0</b> moves.</p><div class="pzrow"><button type="button" id="pzt-btn-view-photo" class="pzp">Admire photo</button><button type="button" id="pzt-btn-play-again" class="pzp on">Play again</button></div></div></div>
+   </div>
+   <p id="pzt-helper-text" class="pzh"></p>
+   <button type="button" id="pzt-mode-swap" hidden></button><button type="button" id="pzt-mode-rotate" hidden></button><input id="pzt-photo-upload" type="file" hidden>
   </div>
 
-
-  <main>
-
-    <!-- ===================================================
-         HERO
-    ==================================================== -->
-
-    <section class="hero" id="home">
-
-      <div class="hero-bg-glow"></div>
-
-
-      <div class="hero-photo-wrapper">
-
-        <img
-          src="images/photo-1.jpg"
-          alt="Shine R Mathew"
-          class="hero-photo"
-        >
-
-      </div>
-
-
-      <div class="hero-overlay"></div>
-      <div class="hero-vignette"></div>
-
-
-      <!-- =================================================
-           HERO SOCIAL RAIL
-      ================================================== -->
-
-      <aside
-        class="hero-socials"
-        aria-label="Social links"
-      >
-
-        <!-- LinkedIn -->
-
-        <a
-          href="https://www.linkedin.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          title="LinkedIn"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M6.5 8.2H3.2V20h3.3V8.2ZM4.85 3A1.95 1.95 0 1 0 4.85 6.9 1.95 1.95 0 0 0 4.85 3ZM20.8 13.2c0-3.55-1.9-5.2-4.43-5.2-2.04 0-2.95 1.12-3.46 1.9V8.2H9.6V20h3.31v-6.04c0-1.59.3-3.13 2.27-3.13 1.94 0 1.97 1.82 1.97 3.23V20h3.31l.01-6.8Z"
-            />
-
-          </svg>
-
-        </a>
-
-
-        <!-- GitHub -->
-
-        <a
-          href="https://github.com/scilentwatcher"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.66-.21.66-.47v-1.84c-2.69.58-3.26-1.14-3.26-1.14-.44-1.11-1.07-1.4-1.07-1.4-.87-.59.07-.58.07-.58.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.15-.24-4.41-1.08-4.41-4.79 0-1.06.38-1.92 1-2.6-.1-.25-.43-1.23.1-2.56 0 0 .82-.26 2.67.99A9.27 9.27 0 0 1 12 6.8c.82 0 1.65.11 2.42.32 1.85-1.25 2.67-.99 2.67-.99.53 1.33.2 2.31.1 2.56.62.68 1 1.54 1 2.6 0 3.72-2.27 4.54-4.43 4.78.35.3.66.88.66 1.78v2.63c0 .26.17.57.67.47A9.5 9.5 0 0 0 12 2.5Z"
-            />
-
-          </svg>
-
-        </a>
-
-
-        <!-- Instagram -->
-
-        <a
-          href="https://www.instagram.com/iam.sh1ne"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          title="Instagram"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M7.2 3.2h9.6A4 4 0 0 1 20.8 7.2v9.6a4 4 0 0 1-4 4H7.2a4 4 0 0 1-4-4V7.2a4 4 0 0 1 4-4Zm0 1.9A2.1 2.1 0 0 0 5.1 7.2v9.6c0 1.16.94 2.1 2.1 2.1h9.6c1.16 0 2.1-.94 2.1-2.1V7.2c0-1.16-.94-2.1-2.1-2.1H7.2Zm9.98 1.42a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7.55A4.45 4.45 0 1 1 12 16.45 4.45 4.45 0 0 1 12 7.55Zm0 1.9a2.55 2.55 0 1 0 0 5.1 2.55 2.55 0 0 0 0-5.1Z"
-            />
-
-          </svg>
-
-        </a>
-
-
-        <!-- Email -->
-
-        <a
-          href="mailto:shinermathew@gmail.com"
-          aria-label="Email"
-          title="Email"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path
-              d="M3.4 5.2h17.2c.77 0 1.4.63 1.4 1.4v10.8c0 .77-.63 1.4-1.4 1.4H3.4c-.77 0-1.4-.63-1.4-1.4V6.6c0-.77.63-1.4 1.4-1.4Zm.35 2.1L12 12.9l8.25-5.6H3.75Zm16.15 9.4V9.65l-7.34 4.98a1 1 0 0 1-1.12 0L4.1 9.65v7.05h15.8Z"
-            />
-
-          </svg>
-
-        </a>
-
-
-        <span class="hero-social-line"></span>
-
-        <span class="hero-social-label">
-          CONNECT
-        </span>
-
-      </aside>
-
-
-      <!-- =================================================
-           HERO CONTENT
-      ================================================== -->
-
-      <div class="hero-content">
-
-        <div class="status-pill">
-
-          <span class="status-dot"></span>
-
-          8th Semester <b>•</b> Internship
-
-        </div>
-
-
-        <p class="hero-kicker">
-          BSC NURSING × AI × TECHNOLOGY
-        </p>
-
-
-        <h1>
-
-          <span>SHINE</span>
-
-          <span class="outline-name">
-            R
-          </span>
-
-          <span>
-            MATHEW.
-          </span>
-
-        </h1>
-
-
-        <div class="hero-rule"></div>
-
-
-        <p class="hero-description">
-
-          Nursing student by training.<br>
-
-          <strong>
-            Builder by curiosity.
-          </strong>
-
-        </p>
-
-
-        <p class="hero-subdescription">
-
-          Exploring technology, artificial intelligence,<br class="desktop-break">
-
-          creative projects and digital experiences.
-
-        </p>
-
-
-        <div class="hero-buttons">
-
-          <a
-            href="#projects"
-            class="primary-button"
-          >
-            Explore My Work
-            <span>→</span>
-          </a>
-
-
-          <a
-            href="#contact"
-            class="secondary-button"
-          >
-            Let's Connect
-            <span>↗</span>
-          </a>
-
-        </div>
-
-
-        <div class="hero-stats">
-
-          <div class="stat">
-
-            <strong>01</strong>
-
-            <span>
-              PORTFOLIO
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>∞</strong>
-
-            <span>
-              IDEAS
-            </span>
-
-          </div>
-
-
-          <div class="stat">
-
-            <strong>AI</strong>
-
-            <span>
-              EXPLORING
-            </span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <a
-        href="#about"
-        class="hero-scroll"
-        aria-label="Scroll to About"
-      >
-        <span>↓</span>
-      </a>
-
-    </section>
-
-
-    <!-- ===================================================
-         ABOUT
-    ==================================================== -->
-
-    <section
-      class="section about section-grid"
-      id="about"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          01 — ABOUT
-        </span>
-
-        <h2>
-          Nursing + Curiosity
-        </h2>
-
-        <p>
-          The person behind the screen.
-        </p>
-
-      </div>
-
-
-      <div class="about-card">
-
-        <img
-          src="images/photo-2.jpg"
-          alt="Shine R Mathew"
-          class="about-photo"
-        >
-
-        <div class="avatar-name">
-          Shine R Mathew
-        </div>
-
-      </div>
-
-
-      <div class="about-text">
-
-        <h3>
-          Turning curiosity into
-          <span>creation.</span>
-        </h3>
-
-
-        <p>
-          I'm currently pursuing B.Sc. Nursing at CSI CON Karakonam and am in my 8th semester / internship phase.
-        </p>
-
-
-        <p>
-          Nursing is my field of training, but curiosity keeps taking me beyond it. I enjoy exploring technology and understanding how things work.
-        </p>
-
-
-        <p>
-          From apps and websites to bots, artificial intelligence, coding, creative projects and prompt design, I like experimenting with ideas and turning them into something real.
-        </p>
-
-
-        <p>
-          I'm not presenting myself as an expert in all these areas. I'm an explorer and builder, learning by creating.
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         SKILLS
-    ==================================================== -->
-
-    <section
-      class="section skills section-grid"
-      id="skills"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          02 — SKILLS & INTERESTS
-        </span>
-
-        <h2>
-          What I Explore
-        </h2>
-
-        <p>
-          Areas I'm learning, experimenting with and continuously developing.
-        </p>
-
-      </div>
-
-
-      <div class="skills-grid">
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            &lt;/&gt;
-          </div>
-
-          <h3>
-            Web Development
-          </h3>
-
-          <p>
-            HTML, CSS and JavaScript with an interest in building responsive and interactive websites.
-          </p>
-
-        </article>
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            AI
-          </div>
-
-          <h3>
-            AI Exploration
-          </h3>
-
-          <p>
-            Experimenting with generative AI, creative workflows, AI tools and new ideas.
-          </p>
-
-        </article>
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            ▶
-          </div>
-
-          <h3>
-            AI Video Creation
-          </h3>
-
-          <p>
-            Creating cinematic AI videos, characters, stories, visual concepts and video prompts.
-          </p>
-
-        </article>
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            ✦
-          </div>
-
-          <h3>
-            Prompt Design
-          </h3>
-
-          <p>
-            Exploring AI prompting, creative direction and generative workflows through experimentation.
-          </p>
-
-        </article>
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            BOT
-          </div>
-
-          <h3>
-            Bot Development
-          </h3>
-
-          <p>
-            Experimenting with Telegram bots and ideas for useful digital tools.
-          </p>
-
-        </article>
-
-
-        <article class="skill-card">
-
-          <div class="skill-icon">
-            APP
-          </div>
-
-          <h3>
-            App Experiments
-          </h3>
-
-          <p>
-            Exploring app ideas, coding, modification and understanding how applications work.
-          </p>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         INTERACTIVE
-    ==================================================== -->
-
-    <section
-      class="section interactions section-grid"
-      id="interactions"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          03 — INTERACTIVE
-        </span>
-
-        <h2>
-          Don't Just Scroll.
-        </h2>
-
-        <p>
-          This portfolio isn't meant to be a static CV. Try something.
-        </p>
-
-      </div>
-
-
-      <p class="interaction-intro">
-
-        One of the ideas behind this portfolio is to make the visitor interact with it instead of simply reading a list of skills.
-
-      </p>
-
-
-      <div class="interaction-grid">
-
-
-        <article class="interaction-card">
-
-          <div class="interaction-icon">
-            4×4
-          </div>
-
-          <h3>
-            Photo Puzzle
-          </h3>
-
-          <p>
-            Can you rebuild the image? A 4×4 sliding puzzle based on my photo.
-          </p>
-
-          <a
-            href="#photo-puzzle"
-            class="interaction-button"
-          >
-            Play Puzzle →
-          </a>
-
-        </article>
-
-
-        <article class="interaction-card">
-
-          <div class="interaction-icon">
-            ?
-          </div>
-
-          <h3>
-            More Experiments
-          </h3>
-
-          <p>
-            New interactive experiments and mini-projects can be added here as the portfolio grows.
-          </p>
-
-          <a
-            href="#projects"
-            class="interaction-button"
-          >
-            Explore Projects →
-          </a>
-
-        </article>
-
-
-      </div>
-
-
-      <!-- PUZZLE -->
-
-      <div
-        class="puzzle-section"
-        id="photo-puzzle"
-      >
-
-        <div class="puzzle-header">
-
-          <div>
-
-            <h3>
-              Rebuild My Photo
-            </h3>
-
-            <p class="puzzle-info">
-              4 × 4 sliding puzzle • 16 pieces
-            </p>
-
-          </div>
-
-
-          <div class="puzzle-info">
-
-            Moves:
-            <strong id="puzzleMoves">
-              0
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <div
-          class="puzzle-board"
-          id="puzzleBoard"
-        ></div>
-
-
-        <div class="puzzle-controls">
-
-          <button
-            class="puzzle-button"
-            id="shufflePuzzle"
-            type="button"
-          >
-            Shuffle Again
-          </button>
-
-
-          <button
-            class="puzzle-button"
-            id="skipPuzzle"
-            type="button"
-          >
-            Skip Puzzle
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         PROJECTS
-    ==================================================== -->
-
-    <section
-      class="section projects section-grid"
-      id="projects"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          04 — PROJECTS
-        </span>
-
-        <h2>
-          Things I'm Building
-        </h2>
-
-        <p>
-          Real projects, experiments and ideas I'm developing.
-        </p>
-
-      </div>
-
-
-      <div class="projects-grid">
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            01
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              AI PROJECT
-            </span>
-
-            <h3>
-              Rosiee AI
-            </h3>
-
-            <p>
-              An AI assistant concept inspired by tools such as ChatGPT and Gemini.
-            </p>
-
-            <span class="project-link muted-link">
-              In Development →
-            </span>
-
-          </div>
-
-        </article>
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            02
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              TELEGRAM BOT
-            </span>
-
-            <h3>
-              SRM_MODZ
-            </h3>
-
-            <p>
-              A Telegram music-recognition bot designed around the idea of identifying music quickly.
-            </p>
-
-            <a
-              href="https://t.me/SRMMODZ"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link"
-            >
-              Open Telegram →
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            03
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              TELEGRAM BOT
-            </span>
-
-            <h3>
-              scilent_watcher
-            </h3>
-
-            <p>
-              A Telegram bot concept for controlling and managing Telegram groups.
-            </p>
-
-            <span class="project-link muted-link">
-              Explore →
-            </span>
-
-          </div>
-
-        </article>
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            04
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              WEB
-            </span>
-
-            <h3>
-              Shine Portfolio
-            </h3>
-
-            <p>
-              This website — a personal space combining nursing, technology, AI and creative work.
-            </p>
-
-            <a
-              href="https://scilentwatcher.github.io/shine-portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-link"
-            >
-              View Website →
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            05
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              EXPERIMENT
-            </span>
-
-            <h3>
-              App Experiments
-            </h3>
-
-            <p>
-              Exploring app ideas, coding, modification and different ways applications can be built.
-            </p>
-
-            <span class="project-link muted-link">
-              More Soon →
-            </span>
-
-          </div>
-
-        </article>
-
-
-        <article class="project-card">
-
-          <div class="project-number">
-            06
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">
-              CREATIVE AI
-            </span>
-
-            <h3>
-              AI Cinematic Projects
-            </h3>
-
-            <p>
-              Story-driven AI video projects including characters, cinematic scenes and visual experiments.
-            </p>
-
-            <span class="project-link muted-link">
-              Coming Soon →
-            </span>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         AI CREATIONS
-    ==================================================== -->
-
-    <section
-      class="section ai-creations section-grid"
-      id="ai-creations"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          05 — AI CREATIONS
-        </span>
-
-        <h2>
-          Made With AI.
-        </h2>
-
-        <p>
-          Creative experiments where artificial intelligence becomes part of the process.
-        </p>
-
-      </div>
-
-
-      <div class="ai-grid">
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            VIDEO
-          </span>
-
-          <h3>
-            AI Cinematic Videos
-          </h3>
-
-          <p>
-            Cinematic stories, scenes and visual experiments created using generative AI.
-          </p>
-
-        </article>
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            STORY
-          </span>
-
-          <h3>
-            The Last Carrot
-          </h3>
-
-          <p>
-            A fantasy story project combining characters, cinematic storytelling and AI-generated visuals.
-          </p>
-
-        </article>
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            CHARACTER
-          </span>
-
-          <h3>
-            Character Experiments
-          </h3>
-
-          <p>
-            Exploring consistent characters, scenes, visual styles and AI storytelling.
-          </p>
-
-        </article>
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            PROMPT
-          </span>
-
-          <h3>
-            Prompt Experiments
-          </h3>
-
-          <p>
-            Testing different prompting approaches for images, videos and creative workflows.
-          </p>
-
-        </article>
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            VISUAL
-          </span>
-
-          <h3>
-            Visual Experiments
-          </h3>
-
-          <p>
-            Exploring different visual styles, compositions and AI-generated concepts.
-          </p>
-
-        </article>
-
-
-        <article class="ai-card">
-
-          <span class="ai-tag">
-            FUTURE
-          </span>
-
-          <h3>
-            More Coming
-          </h3>
-
-          <p>
-            This section will grow as new AI creations and experiments are completed.
-          </p>
-
-        </article>
-
-
-      </div>
-
-
-      <div class="visual-photo-section">
-
-
-        <div class="visual-photo-card">
-
-          <img
-            src="images/photo-3.jpg"
-            alt="Shine R Mathew"
-            class="visual-photo"
-          >
-
-          <div class="visual-photo-caption">
-            CREATOR / EXPLORER
-          </div>
-
-        </div>
-
-
-        <div class="visual-photo-card">
-
-          <div class="visual-ai-card">
-            AI × IDEAS
-          </div>
-
-          <div class="visual-photo-caption">
-            BUILD / EXPERIMENT / CREATE
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         JOURNEY
-    ==================================================== -->
-
-    <section
-      class="section journey section-grid"
-      id="journey"
-    >
-
-      <div class="section-heading">
-
-        <span class="section-number">
-          06 — JOURNEY
-        </span>
-
-        <h2>
-          Still Becoming.
-        </h2>
-
-        <p>
-          Learning, experimenting and building one project at a time.
-        </p>
-
-      </div>
-
-
-      <div class="timeline">
-
-
-        <article class="timeline-item">
-
-          <div class="timeline-dot"></div>
-
-          <div class="timeline-card">
-
-            <span class="timeline-label">
-              EDUCATION
-            </span>
-
-            <h3>
-              B.Sc. Nursing
-            </h3>
-
-            <p>
-              Studying nursing at CSI CON Karakonam, developing clinical knowledge and practical skills.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="timeline-item">
-
-          <div class="timeline-dot"></div>
-
-          <div class="timeline-card">
-
-            <span class="timeline-label">
-              8TH SEMESTER
-            </span>
-
-            <h3>
-              Internship Phase
-            </h3>
-
-            <p>
-              Applying nursing knowledge through practical clinical experience while continuing personal technology experiments.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="timeline-item">
-
-          <div class="timeline-dot"></div>
-
-          <div class="timeline-card">
-
-            <span class="timeline-label">
-              EXPLORATION
-            </span>
-
-            <h3>
-              Nursing × Technology
-            </h3>
-
-            <p>
-              Exploring how technology, AI, apps, bots and digital tools can become part of future ideas.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="timeline-item">
-
-          <div class="timeline-dot"></div>
-
-          <div class="timeline-card">
-
-            <span class="timeline-label">
-              NOW
-            </span>
-
-            <h3>
-              Building &amp; Experimenting
-            </h3>
-
-            <p>
-              Turning curiosity into real projects and learning by building instead of only studying theory.
-            </p>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         CONTACT
-    ==================================================== -->
-
-    <section
-      class="section contact section-grid"
-      id="contact"
-    >
-
-      <div class="contact-card">
-
-
-        <span class="contact-label">
-          LET'S CONNECT
-        </span>
-
-
-        <h2>
-          Let's build
-          <span>something.</span>
-        </h2>
-
-
-        <p>
-          Have an idea, project or simply want to connect? Find me here.
-        </p>
-
-
-        <!-- EMAIL -->
-
-        <a
-          href="mailto:shinermathew@gmail.com"
-          class="email-button"
-          aria-label="Send email to Shine"
-        >
-          ✉ &nbsp; shinermathew@gmail.com
-        </a>
-
-
-        <!-- =================================================
-             SOCIAL LINKS
-        ================================================== -->
-
-        <div class="social-links">
-
-
-          <!-- =================================================
-               1. INSTAGRAM
-          ================================================== -->
-
-          <a
-            href="https://www.instagram.com/iam.sh1ne"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            title="Instagram"
-            class="social-instagram"
-          >
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="currentColor"
-                d="M7.2 2.5h9.6A4.7 4.7 0 0 1 21.5 7.2v9.6a4.7 4.7 0 0 1-4.7 4.7H7.2a4.7 4.7 0 0 1-4.7-4.7V7.2a4.7 4.7 0 0 1 4.7-4.7Zm0 1.9a2.8 2.8 0 0 0-2.8 2.8v9.6a2.8 2.8 0 0 0 2.8 2.8h9.6a2.8 2.8 0 0 0 2.8-2.8V7.2a2.8 2.8 0 0 0-2.8-2.8H7.2Zm9.95 1.42a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"
-              />
-
-            </svg>
-
-          </a>
-
-
-          <!-- =================================================
-               2. TELEGRAM
-          ================================================== -->
-
-          <a
-            href="https://t.me/SRMMODZ"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Telegram"
-            title="Telegram"
-            class="social-telegram"
-          >
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="currentColor"
-                d="M21.6 4.1 18.5 19c-.23 1.05-.86 1.31-1.74.82l-4.78-3.52-2.31 2.22c-.26.26-.48.48-.98.48l.35-4.86 8.84-7.98c.38-.34-.08-.53-.59-.19L6.35 12.73l-4.68-1.47c-1.02-.32-1.04-1.02.21-1.49L20.17 3.2c.86-.32 1.62.2 1.43.9Z"
-              />
-
-            </svg>
-
-          </a>
-
-
-          <!-- =================================================
-               3. WHATSAPP
-          ================================================== -->
-
-          <a
-            href="https://wa.me/qr/SHQGJUVGO2W3H1"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            title="WhatsApp"
-            class="social-whatsapp"
-          >
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="currentColor"
-                d="M12 2.4a9.6 9.6 0 0 0-8.3 14.43L2.5 21.5l4.82-1.16A9.6 9.6 0 1 0 12 2.4Zm0 1.9a7.7 7.7 0 0 1 6.67 11.55 7.7 7.7 0 0 1-9.47 3.3l-.47-.2-2.86.69.71-2.78-.23-.48A7.7 7.7 0 1 1 12 4.3Zm-3.08 3.2c-.2 0-.52.08-.79.39-.27.3-1.03 1-1.03 2.45s1.05 2.84 1.2 3.03c.15.2 2.03 3.25 5.02 4.43 2.48.98 2.99.79 3.53.74.54-.05 1.74-.71 1.98-1.39.24-.68.24-1.26.17-1.39-.07-.12-.27-.2-.56-.35-.3-.15-1.74-.86-2-.96-.27-.1-.46-.15-.66.15-.2.3-.76.96-.93 1.15-.17.2-.34.22-.63.07-.3-.15-1.24-.46-2.36-1.46-.87-.77-1.46-1.72-1.63-2.01-.17-.3-.02-.46.13-.61.14-.14.3-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.66-1.59-.9-2.17-.24-.57-.48-.48-.66-.49h-.56Z"
-              />
-
-            </svg>
-
-          </a>
-
-
-          <!-- =================================================
-               4. GMAIL / MAIL
-          ================================================== -->
-
-          <a
-            href="mailto:shinermathew@gmail.com"
-            aria-label="Email"
-            title="Email"
-            class="social-email"
-          >
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="currentColor"
-                d="M3.5 4.5h17A1.5 1.5 0 0 1 22 6v12a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V6a1.5 1.5 0 0 1 1.5-1.5Zm0 2.1v.16l8.5 6.35 8.5-6.35V6.6h-17Zm17 2.53-7.9 5.9a1 1 0 0 1-1.2 0l-7.9-5.9V18h17V9.13Z"
-              />
-
-            </svg>
-
-          </a>
-
-
-          <!-- =================================================
-               5. GITHUB
-          ================================================== -->
-
-          <a
-            href="https://github.com/scilentwatcher"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            class="social-github"
-          >
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="currentColor"
-                d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.66-.21.66-.47v-1.84c-2.69.58-3.26-1.14-3.26-1.14-.44-1.11-1.07-1.4-1.07-1.4-.87-.59.07-.58.07-.58.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.15-.24-4.41-1.08-4.41-4.79 0-1.06.38-1.92 1-2.6-.1-.25-.43-1.23.1-2.56 0 0 .82-.26 2.67.99A9.27 9.27 0 0 1 12 6.8c.82 0 1.65.11 2.42.32 1.85-1.25 2.67-.99 2.67-.99.53 1.33.2 2.31.1 2.56.62.68 1 1.54 1 2.6 0 3.72-2.27 4.54-4.43 4.78.35.3.66.88.66 1.78v2.63c0 .26.17.57.67.47A9.5 9.5 0 0 0 12 2.5Z"
-              />
-
-            </svg>
-
-          </a>
-
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- =====================================================
-       FOOTER
-  ====================================================== -->
-
-  <footer class="footer">
-
-    <div class="footer-logo">
-      SHINE<span>.</span>
-    </div>
-
-    <p>
-      Nursing × AI × Technology
-    </p>
-
-    <p class="copyright">
-      © <span id="year"></span> Shine R Mathew
-    </p>
-
-  </footer>
-
-
-  <!-- JAVASCRIPT -->
-
-  <script src="script.js"></script>
-
+  <div id="pz-cv" hidden>
+   <div class="pzrow pzbar"><span class="pzpill" id="pzc-status-pill">Rings Locked: 0 / 3</span><button type="button" id="pzc-btn-count-toggle" class="pzp">3 Rings</button><button type="button" id="pzc-btn-peek" class="pzp">Hold to peek</button><button type="button" id="pzc-btn-reset" class="pzp">Shuffle / Reset</button></div>
+   <div class="pzs"><canvas id="pzc-puzzle-canvas"></canvas>
+    <div id="pzc-win-banner" class="win-banner"><div><div id="pzc-win-title" class="pzwt">Solved!</div><div id="pzc-win-subtitle" class="pzws"></div></div><button type="button" id="pzc-btn-banner-again" class="pzp on">Again</button></div>
+   </div>
+   <p id="pzc-instruction-text" class="pzh"></p>
+   <input id="pzc-photo-upload" type="file" hidden>
+  </div>
+ </div>
+
+ <div class="game" id="g-ttt">
+  <h3>Tic Tac Toe</h3><p>You are X. Get three in a row before the bot does.</p>
+  <div class="tt" id="tt" aria-label="Tic Tac Toe board"></div>
+  <div class="meta"><span>You: <b id="tw">0</b></span><span>Bot: <b id="tl">0</b></span><span>Draws: <b id="td">0</b></span><button type="button" id="tre">New game</button></div>
+  <p id="tm" class="gm" role="status"></p>
+ </div>
+
+ <div class="game" id="g-mole">
+  <h3>Whack-a-Mole</h3><p>Tap the mole when it pops up. You have 30 seconds.</p>
+  <div class="mog" id="mog"></div>
+  <div class="meta"><span>Score: <b id="mos">0</b></span><span>Time: <b id="mot">30</b></span><span>Best: <b id="mob">0</b></span><button type="button" id="mst">Start</button></div>
+  <p id="mom" class="gm" role="status"></p>
+ </div>
+
+ <div class="game" id="g-rt">
+  <h3>Reaction timer</h3><p>Wait for the box to turn green, then tap as fast as you can.</p>
+  <button type="button" class="rtb idle" id="rtb">Tap to start</button>
+  <div class="meta"><span>Last: <b id="rtl">-</b></span><span>Best: <b id="rtbst">-</b></span><span>Average: <b id="rta">-</b></span></div>
+  <p id="rtm" class="gm" role="status"></p>
+ </div>
+
+ <div class="game" id="g-g48">
+  <h3>2048</h3><p>Swipe (or use arrow keys) to slide the tiles. Equal tiles merge. Reach 2048.</p>
+  <div class="g48" id="bd48" aria-label="2048 board"></div>
+  <div class="meta"><span>Score: <b id="s48">0</b></span><span>Best: <b id="b48">0</b></span><button type="button" id="n48">New game</button></div>
+  <p id="m48" class="gm" role="status"></p>
+ </div>
+
+ <div class="game" id="g-sud">
+  <h3>Classic Sudoku</h3><p>Fill every row, column and 3x3 box with 1 to 9. Tap a square, then a number.</p>
+  <div class="sd" id="sd" aria-label="Sudoku board"></div>
+  <div class="np" id="np"></div>
+  <div class="meta"><button type="button" id="sd-e">Easy</button><button type="button" id="sd-m">Medium</button><button type="button" id="sd-h">Hard</button><button type="button" id="sd-hint">Hint</button></div>
+  <p id="sdm" class="gm" role="status"></p>
+ </div>
+
+ <div class="game" id="g-mem">
+  <h3>Memory match</h3><p>Flip two cards at a time and find all 8 matching pairs.</p>
+  <div class="mg" id="mg"></div>
+  <div class="meta"><span>Moves: <b id="mmv">0</b></span><span>Best: <b id="mbt">-</b></span><button type="button" id="mre">Shuffle again</button></div>
+  <p id="mm" class="gm" role="status"></p>
+ </div>
+</div></section>
+
+<section id="gossip"><div class="wrap">
+ <h2 class="rv"><span>Gossip corner.</span></h2>
+ <p class="sbh">Anonymous and friendly. Drop a secret, a compliment, a question or a hot take. No names, no mean stuff. Notes show up after Shine approves them.</p>
+ <div class="gc2">
+  <div class="gmood" id="gmood" role="group" aria-label="Note type"><button type="button" class="on" data-m="secret">&#129323; Secret</button><button type="button" data-m="love">&#128140; Compliment</button><button type="button" data-m="ask">&#10067; Question</button><button type="button" data-m="hot">&#128293; Hot take</button></div>
+  <textarea id="gtext" rows="3" maxlength="200" placeholder="Whisper something kind or fun (no names, no links)" aria-label="Your anonymous note"></textarea>
+  <input id="gweb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="gfoot"><span id="gcnt">0 / 200</span><button type="button" id="gsend" class="bp">Post anonymously</button></div>
+  <p id="gmsg" role="status"></p>
+ </div>
+ <div class="gwall" id="gwall" aria-live="polite"></div>
+ <p class="hint"><button type="button" id="grefresh" class="gref">Refresh the wall</button></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="cc">
+  <div class="bt"><div class="bav" aria-hidden="true"><svg viewBox="0 0 100 100" width="82" height="82"><circle cx="50" cy="50" r="46" fill="#FFD43B" stroke="#161616" stroke-width="5"/><path d="M26 42c-3-12 7-24 24-24s27 12 24 24c3 3 2 10-2 12v-6c0-11-9-18-22-18s-22 7-22 18v6c-4-2-5-9-2-12z" fill="#161616"/><path d="M32 45c0 14 7 24 18 24s18-10 18-24c0-9-7-15-18-15s-18 6-18 15z" fill="#F4C29F" stroke="#161616" stroke-width="4"/><circle cx="43" cy="46" r="2.8" fill="#161616"/><circle cx="57" cy="46" r="2.8" fill="#161616"/><path d="M44 56c3 3 9 3 12 0" fill="none" stroke="#161616" stroke-width="3.2" stroke-linecap="round"/><path d="M24 88c4-12 14-16 26-16s22 4 26 16" fill="#FF5A1F" stroke="#161616" stroke-width="4"/></svg></div><span class="stb"><span class="std"></span>OPEN FOR BUILDS &amp; COLLABS</span></div>
+  <h2 class="rv"><span>Send a brief.</span></h2>
+  <p class="sbh">Got a website, bot, AI project, or wild idea in mind? Drop the details below and I'll reply.</p>
+  <form id="form">
+   <input name="n" placeholder="Your name (or brand)" aria-label="Your name" required>
+   <select name="p" aria-label="Project type"><option>Website / Web App</option><option>Bot or AI Project</option><option>Creative / Video Collab</option><option>Quick Hello</option></select>
+   <textarea name="m" rows="4" placeholder="The brief: what are we building together?" aria-label="The brief" required></textarea>
+   <div class="btns"><button type="submit" class="bp">Send brief &rarr;</button><button type="button" id="cpe">Copy email</button></div>
+   <p class="via">Or send it by</p>
+   <div class="btns"><button type="button" data-via="wa">WhatsApp</button><button type="button" data-via="ig">Instagram</button></div>
+   <p id="fs" role="status"></p>
+  </form>
+ </div>
+ <ul class="cl">
+  <li><a href="mailto:shinermathew@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></i> shinermathew@gmail.com</a></li>
+  <li><a href="https://wa.me/qr/SHQGJUVGO2W3H1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4.2A8 8 0 1 1 8.5 19z"/></svg></i> WhatsApp</a></li>
+  <li><a href="https://www.instagram.com/iam.sh1ne"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></i> @iam.sh1ne</a></li>
+  <li><a href="https://t.me/SRMMODZ"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L12 20l3.2-4.8L19.5 19z"/></svg></i> Telegram</a></li>
+  <li><a href="https://github.com/scilentwatcher"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></i> GitHub</a></li>
+ </ul>
+</div></section>
+</main>
+<section class="thanks" id="thanks" aria-label="Thank you"><div class="wrap">
+ <div class="tyw"><span class="tyk" aria-hidden="true">&#128161;</span><div class="tyb">THANK YOU!!</div><span class="tys">for visiting</span></div>
+ <p class="tyl">Got an idea, a bot, a website or a wild project? I'm open for builds and collabs. Let's make something dope.</p>
+ <div class="cta"><a class="btn main" href="#contact">Send a brief</a><a class="btn" href="#">Back to top &uarr;</a></div>
+</div></section>
+
+<footer><div class="wrap">© Shine R Mathew</div></footer>
+
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-labelledby="pt1"><div class="pp"><div class="ph"><div><h3 id="pt1">Quick jump</h3><p>Jump to a section, switch theme, or replay the intro.</p></div><button type="button" class="tb" id="pcl">Esc</button></div><div class="pl" id="pl"></div></div></div>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
