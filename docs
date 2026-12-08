@@ -1,1 +1,44 @@
 
+# Gossip corner: set it up with Google Form + Sheet (about 10 minutes, free)
+
+How it works: visitors post through a hidden Google Form. You approve notes in a Google Sheet. The website reads only the approved notes. Nothing shows publicly until you type **Y**.
+
+## 1. Make the form
+1. Go to forms.google.com and create a blank form named "Gossip".
+2. Question 1: **Message** (type: Paragraph). Question 2: **Mood** (type: Dropdown) with exactly these options: `Secret`, `Compliment`, `Question`, `Hot take`.
+3. In Settings, make sure "Collect email addresses" is **off** and "Limit to 1 response" is **off** (so it stays anonymous).
+
+## 2. Find the form's send link and field codes
+1. Click the three dots (top right) > **Get pre-filled link**. Type `aaa` in Message and choose `Secret` in Mood, then click **Get link** and copy it.
+2. The link looks like `https://docs.google.com/forms/d/e/FORM_ID/viewform?usp=pp_url&entry.1111=aaa&entry.2222=Secret`.
+3. Write down:
+   - `FORM_ACTION` = `https://docs.google.com/forms/d/e/FORM_ID/formResponse` (same FORM_ID, but end with `formResponse`)
+   - `ENTRY_TEXT` = the code next to `aaa`, like `entry.1111`
+   - `ENTRY_MOOD` = the code next to `Secret`, like `entry.2222`
+
+## 3. Link the sheet and add the approval column
+1. In the form, open **Responses** > **Link to Sheets** > create the sheet.
+2. In the sheet, the columns are: A Timestamp, B Message, C Mood. Type **Approved** in cell D1.
+3. For every note you are happy to show, type **Y** in column D of that row. Leave it empty to hide a note.
+
+## 4. Make the public "Approved" tab
+1. Add a new tab (the + at the bottom) and name it `Approved`.
+2. In cell A1 of that tab paste this formula (change the first tab name if yours is different):
+   `=QUERY('Form Responses 1'!A:D,"select A,C,B where D='Y' order by A desc",1)`
+3. Go to **File > Share > Publish to web**. Choose the **Approved** tab (not "Entire document"), choose **Comma-separated values (.csv)**, click **Publish**, and copy the link. That is `CSV_URL`.
+   Only the Approved tab becomes public, so unapproved notes stay private.
+
+## 5. Paste the four values into the website
+Open `index-gossip.html` in a text editor and find the line that starts with `var G={FORM_ACTION:'',`. Fill it in:
+
+```
+var G={FORM_ACTION:'https://docs.google.com/forms/d/e/FORM_ID/formResponse',ENTRY_TEXT:'entry.1111',ENTRY_MOOD:'entry.2222',CSV_URL:'https://docs.google.com/spreadsheets/d/e/....../pub?gid=...&single=true&output=csv'};
+```
+
+Upload the file to your host. New notes appear on the wall after you type Y (the sheet can take a minute or two to update).
+
+## Safety built in
+- Notes are 200 characters max, with no links, @tags or phone numbers, and a short block-list of rude words.
+- One note per visitor every 30 seconds, and a hidden trap field for bots.
+- Each note has a **report** link that emails you.
+- Nothing is public until you approve it. Delete a row or clear the Y to remove a note.
