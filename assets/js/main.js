@@ -1,4 +1,3 @@
-
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,
 low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||4)<=2,
@@ -47,13 +46,15 @@ function runIntro(force){
  function finish(){if(done)return;done=true;clean();try{v.pause();}catch(e){}L.classList.add('out');root.classList.remove('iw');dispatchEvent(new Event('introend'));setTimeout(function(){introBusy=false;},800);}
  function fallback(){if(done||started)return;done=true;clean();try{v.pause();}catch(e){}v.style.display='none';L.classList.remove('vid');introBusy=false;L.classList.add('out');root.classList.remove('iw');dispatchEvent(new Event('introend'));}
  v.muted=true;v.defaultMuted=true;
- v.onplaying=function(){started=true;clearTimeout(wd);};
+ v.onplaying=function(){started=true;clearTimeout(wd);var tb=document.getElementById('tapintro');if(tb)tb.hidden=true;};
  v.ontimeupdate=function(){if(v.duration){var p=Math.min(1,v.currentTime/v.duration);ps.style.transform='scaleX('+p+')';pc.textContent=Math.round(p*100)+'%';}};
  v.onended=finish;v.onerror=fallback;sk.onclick=finish;
  if(!introKeys){introKeys=true;addEventListener('keydown',function(e){if(e.key==='Escape'&&introBusy){var s2=document.getElementById('skip');if(s2)s2.click();}});}
  try{v.currentTime=0;}catch(e){}
- var pr=v.play();if(pr&&pr.catch)pr.catch(fallback);
- wd=setTimeout(fallback,5000);
+ function tapPlay(){if(done||started)return;clearTimeout(wd);var b=document.getElementById('tapintro');if(!b){b=document.createElement('button');b.type='button';b.id='tapintro';b.textContent='\u25B6 Tap to play intro';L.appendChild(b);}
+  b.hidden=false;b.onclick=function(){b.hidden=true;var q=v.play();if(q&&q.catch)q.catch(function(){started=false;fallback();});};}
+ var pr=v.play();if(pr&&pr.catch)pr.catch(tapPlay);
+ wd=setTimeout(fallback,9000);
  cap=setTimeout(finish,16000);
 }
 runIntro(false);
