@@ -1,4 +1,3 @@
-
 :root{--bg:#FFF4DC;--surf:#FFFFFF;--ink:#161616;--mute:#5A4F3E;--line:#161616;--acc:#FF5A1F;--acc-rgb:255,90,31;--bg-rgb:255,244,220;--soft:#2B261E;--dot:#161616;--hue:22;--add:0;--d:0s;--y:#FFD43B;--p1:#FFE08A;--p2:#BFE9FF;--p3:#FFC4DD;--p4:#C9F2C7;--p5:#E1D0FF;--p6:#FFCFA3;color-scheme:light;--display:"Lilita One","Arial Rounded MT Bold",sans-serif;--body:"Fredoka","Trebuchet MS",system-ui,sans-serif;--script:"Caveat","Comic Sans MS",cursive}
 [data-theme=phosphor]{--bg:#E3FAEE;--acc:#00B07C;--acc-rgb:0,176,124;--bg-rgb:227,250,238;--hue:158}
 [data-theme=paper]{--bg:#FFE6F2;--acc:#E5198A;--acc-rgb:229,25,138;--bg-rgb:255,230,242;--hue:326}
@@ -635,3 +634,7 @@ html[data-theme=velvet] #gossip .gc2{background:var(--s1);border-color:var(--lin
 html[data-theme=velvet] .gnote:nth-child(n){rotate:0deg}html[data-theme=velvet] .gnote::before{display:none}
 html[data-theme=cine] #gossip .gc2{background:var(--s1);border-color:var(--line);border-width:var(--bw);border-radius:var(--sr);box-shadow:var(--sh)}html[data-theme=cine] .gmood button,html[data-theme=cine] .gref{background:var(--s2);color:var(--ink);border-color:var(--line);box-shadow:none}html[data-theme=cine] .gmood button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}html[data-theme=cine] #gsend{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:none}html[data-theme=cine] #gmsg:not(:empty){background:var(--s2);color:var(--ink);border-color:var(--line);box-shadow:none}html[data-theme=cine] .gnote{background:var(--s1)!important;color:var(--ink);border-color:var(--line);border-width:var(--bw);box-shadow:none}html[data-theme=cine] .gnote p,html[data-theme=cine] .gnote small,html[data-theme=cine] .gnote small a{color:var(--ink)}html[data-theme=cine] .gnote .gt{background:var(--s2);border-color:var(--line);color:var(--ink)}html[data-theme=cine] .gnote::before{border-color:var(--line)}
 html[data-theme=cine] .gnote:nth-child(n){rotate:0deg}html[data-theme=cine] .gnote::before{display:none}
+
+/* intro: shown only if the browser blocks autoplay */
+#tapintro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;font:700 1.1rem var(--body);padding:.9rem 1.4rem;border:3px solid #000;border-radius:16px;background:var(--y);color:#000;box-shadow:5px 5px 0 #000;cursor:pointer}
+#tapintro[hidden]{display:none}
