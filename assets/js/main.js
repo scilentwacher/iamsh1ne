@@ -1859,6 +1859,7 @@ var CV_=(function(){
   var bg=getComputedStyle(root).getPropertyValue('--bg').trim();if(meta&&bg)meta.setAttribute('content',bg);
   if(save){try{localStorage.setItem('theme',id);}catch(e){}}
   dispatchEvent(new Event('themechange'));
+  if(typeof syncUI==='function')syncUI();
  }
  function cycle(){ix=(ix+1)%TH.length;apply(true);}
  function openP(){if(introBusy)return;prev=document.activeElement;pal.hidden=false;document.body.style.overflow='hidden';var f=pl.querySelector('.pi');if(f)f.focus();}
@@ -1892,6 +1893,44 @@ var CV_=(function(){
    f[(i+d+f.length)%f.length].focus();
   }
  });
+
+ /* ===== looks dock: floating switch, preview sheet, hint bubble, style tour ===== */
+ var LK=[['Sunny','Cartoon \u00B7 light','#FFF4DC','#FF5A1F','#161616'],['Mint','Cartoon \u00B7 light','#E3FAEE','#00B07C','#161616'],['Candy','Cartoon \u00B7 light','#FFE6F2','#E5198A','#161616'],['Neon Toon','Dark \u00B7 cartoon','#0B0A14','#C6FF3D','#F4F1FF'],['Crimson Noir','Dark \u00B7 red','#090405','#E31B23','#F5EFEA'],['Rose Velvet','Dark \u00B7 elegant','#0E0708','#D9657B','#EED9CB'],['Cinema Blue','Dark \u00B7 blue','#04070D','#5AA9FF','#E8EDF5']],
+  LIGHT=[0,1,2],lastDark=3,lastLight=0,tour=0,tourOrig=0,hintT=0,toastT=0;
+ var dock=document.createElement('div');dock.className='lkd';
+ dock.innerHTML='<button type="button" class="lkh" id="lkh" hidden>Psst! Try a new look \uD83D\uDC47</button><button type="button" class="lkm" id="lkm"></button><button type="button" class="lkb" id="lkb" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">\uD83C\uDFA8</span> Looks</button>';
+ document.body.appendChild(dock);
+ var sheet=document.createElement('div');sheet.className='lks';sheet.id='lks';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Pick a look');
+ sheet.innerHTML='<div class="lkx"><div class="lkt"><h3>Pick a look</h3><button type="button" class="lkc0" id="lkcl" aria-label="Close">\u2715</button></div><p>Same site, new style. Tap one to try it.</p><div class="lkg" id="lkg"></div><div class="lka"><button type="button" id="lktour">\u25B6 Style tour</button><button type="button" id="lkrnd">\uD83C\uDFB2 Surprise me</button></div></div>';
+ document.body.appendChild(sheet);
+ var lkg=sheet.querySelector('#lkg'),lkb=document.getElementById('lkb'),lkm=document.getElementById('lkm'),lkh=document.getElementById('lkh');
+ LK.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.className='lkc';b.setAttribute('data-i',i);
+  b.innerHTML='<span class="lkp" style="background:'+l[2]+'"><i style="background:'+l[3]+'"></i><b style="background:'+l[4]+'"></b><b style="background:'+l[4]+'"></b></span><span class="lkn">'+l[0]+'</span><small>'+l[1]+'</small>';
+  b.addEventListener('click',function(){stopTour();ix=i;apply(true);});lkg.appendChild(b);});
+ function isLight(){return LIGHT.indexOf(ix)>=0;}
+ function syncUI(){if(!lkm)return;var l=isLight();lkm.textContent=l?'\uD83C\uDF19':'\u2600\uFE0F';lkm.setAttribute('aria-label',l?'Switch to a dark look':'Switch to a light look');
+  if(l)lastLight=ix;else lastDark=ix;
+  [].forEach.call(lkg.children,function(b){b.classList.toggle('on',+b.getAttribute('data-i')===ix);});}
+ function seenHint(){try{localStorage.setItem('lk_hint','1');}catch(e){}}
+ function toast(t,ms){clearTimeout(toastT);if(!t){lkh.hidden=true;return;}lkh.textContent=t;lkh.hidden=false;if(ms)toastT=setTimeout(function(){lkh.hidden=true;},ms);}
+ function hideHint(){clearTimeout(hintT);clearTimeout(toastT);lkh.hidden=true;seenHint();}
+ function stopTour(){if(!tour)return;clearInterval(tour);tour=0;toast('');ix=tourOrig;apply(true);}
+ function startTour(){stopTour();tourOrig=ix;sheet.hidden=true;document.body.style.overflow='';var n=0;ix=0;apply(false);toast(LK[0][0]);
+  tour=setInterval(function(){n++;if(n>=LK.length){clearInterval(tour);tour=0;ix=tourOrig;apply(true);toast('Tour done. Tap Looks to pick one!',3500);return;}ix=n;apply(false);toast(LK[n][0]);},1700);}
+ function openS(){if(introBusy)return;hideHint();sheet.hidden=false;document.body.style.overflow='hidden';lkb.setAttribute('aria-expanded','true');var a=lkg.querySelector('.on');if(a)a.focus();}
+ function closeS(){stopTour();sheet.hidden=true;document.body.style.overflow='';lkb.setAttribute('aria-expanded','false');lkb.focus();}
+ lkb.addEventListener('click',function(){stopTour();openS();});
+ lkh.addEventListener('click',function(){stopTour();openS();});
+ lkm.addEventListener('click',function(){stopTour();hideHint();ix=isLight()?lastDark:lastLight;apply(true);});
+ document.getElementById('lkcl').addEventListener('click',closeS);
+ sheet.addEventListener('click',function(e){if(e.target===sheet)closeS();});
+ document.getElementById('lktour').addEventListener('click',startTour);
+ document.getElementById('lkrnd').addEventListener('click',function(){stopTour();var r;do{r=Math.floor(Math.random()*LK.length);}while(r===ix);ix=r;apply(true);});
+ document.addEventListener('pointerdown',function(){if(tour)stopTour();},true);
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeS();});
+ var hinted=false;try{hinted=!!localStorage.getItem('lk_hint');}catch(e){}
+ if(!hinted){var poll=setInterval(function(){if(!root.classList.contains('iw')){clearInterval(poll);
+  hintT=setTimeout(function(){if(sheet.hidden&&!tour){lkh.textContent='Psst! Try a new look \uD83D\uDC47';lkh.hidden=false;toastT=setTimeout(function(){lkh.hidden=true;seenHint();},8000);}},3500);}},400);}
  apply(false);
 })();
 
