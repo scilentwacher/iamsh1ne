@@ -15,6 +15,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600&family=Caveat:wght@600;700&family=Permanent+Marker&family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@300;400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* wide screens: show the mobile layout in a 430px frame */
+if(window===window.top&&innerWidth>=700){
+ var z=matchMedia('(pointer:coarse)').matches?innerWidth/430:1;
+ document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}iframe{position:fixed;top:0;left:50%;width:430px;border:0;transform-origin:top center}</style><iframe id="mf" title="Shine R Mathew portfolio" allow="autoplay;clipboard-write"></iframe><plaintext style="display:none">');
+ (function(){var f=document.getElementById('mf');f.style.height=(innerHeight/z)+'px';f.style.transform='translateX(-50%) scale('+z+')';f.src=location.href;
+ addEventListener('resize',function(){if(z===1)f.style.height=innerHeight+'px'})})();
+}else if(window!==window.top){
+ /* other sites refuse to load inside a frame, so open them in the full window */
+ addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');if(a&&!a.target)a.target='_top'},true);
+}
+</script>
 <script>try{if(sessionStorage.seen){document.documentElement.className='seen'}else{sessionStorage.seen=1;document.documentElement.className='iw';setTimeout(function(){document.documentElement.classList.remove('iw')},16000)}}catch(e){}
 try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|cine)$/.test(th))document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/style.css?v=5">
