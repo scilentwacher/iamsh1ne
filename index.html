@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600&family=Caveat:wght@600;700&family=Permanent+Marker&family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@300;400;500&family=Anton&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{if(sessionStorage.seen){document.documentElement.className='seen'}else{sessionStorage.seen=1;document.documentElement.className='iw';setTimeout(function(){document.documentElement.classList.remove('iw')},16000)}}catch(e){}
 try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|cine)$/.test(th))document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <style>
 .cbox{display:flex;align-items:center;gap:14px;min-width:0}
 .cbox .cpic{flex:none;width:clamp(104px,30vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #5aa9ff;padding:4px;box-sizing:border-box;box-shadow:0 8px 28px rgba(90,169,255,.25)}
@@ -59,9 +59,10 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 #contact .cbox .cl i{width:40px;height:40px;box-sizing:border-box;border-radius:50%!important;background:var(--bg)}
 @media(max-width:339px){#contact .cbox{zoom:.88}}
 </style>
+<style>@media(max-width:345px){header nav{flex-wrap:wrap}}</style>
 </head>
 <body>
-<div id="loader" class="vid"><video id="iv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline preload="auto"></video><canvas id="ia" width="480" height="854" aria-hidden="true" hidden></canvas><div class="lt"><span>Shine R Mathew</span><i></i><small id="pc">0%</small></div><button type="button" class="lb" id="skip">Skip &rsaquo;</button></div>
+<div id="loader" class="vid"><video id="iv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline preload="none"></video><script>if(document.documentElement.classList.contains('iw'))document.getElementById('iv').preload='auto'</script><canvas id="ia" width="480" height="854" aria-hidden="true" hidden></canvas><div class="lt"><span>Shine R Mathew</span><i></i><small id="pc">0%</small></div><button type="button" class="lb" id="skip">Skip &rsaquo;</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="toon" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.45"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncG type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncB type="discrete" tableValues="0 .22 .44 .66 .88 1"/></feComponentTransfer></filter></svg>
 <div id="bar"></div>
