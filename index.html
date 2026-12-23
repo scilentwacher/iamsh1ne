@@ -25,6 +25,24 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 .cbox .cl li a{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;font-size:clamp(.78rem,3.4vw,1rem)}
 .cbox .cl li i{flex:none;width:36px;height:36px}
 </style>
+<style>
+.cme{text-align:center;margin:2.5rem 0 1rem;font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,3rem)}
+#contact .cbox{max-width:540px;margin:0 auto;gap:10px}
+#contact .cbox .cl{margin:0}
+.cbox .cpic{border-color:var(--acc);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cbox .cpic:active{transform:scale(1.07) rotate(-4deg)}
+.cbox .cl li:nth-child(2),.cbox .cl li:nth-child(4){padding-left:22px}
+.cbox .cl li:nth-child(3){padding-left:30px}
+.cbox .cl li{transition:opacity .45s,translate .55s cubic-bezier(.34,1.56,.64,1)}
+.cbox .cl a{-webkit-tap-highlight-color:transparent;transition:transform .25s,color .2s}
+.cbox .cl i{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.cbox .cl a:hover,.cbox .cl a.hit{transform:translateX(6px);color:var(--acc)}
+.cbox .cl a:hover i,.cbox .cl a.hit i{transform:scale(1.18) rotate(-10deg);background:var(--acc)!important;color:#fff!important}
+.cbox.anim li{opacity:0;translate:45px 0}
+.cbox.anim.in li{opacity:1;translate:0 0}
+.cbox.in li:nth-child(2){transition-delay:.1s}.cbox.in li:nth-child(3){transition-delay:.2s}.cbox.in li:nth-child(4){transition-delay:.3s}.cbox.in li:nth-child(5){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.cbox.anim li{opacity:1;translate:0 0}.cbox *{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="loader" class="vid"><video id="iv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline preload="auto"></video><canvas id="ia" width="480" height="854" aria-hidden="true" hidden></canvas><div class="lt"><span>Shine R Mathew</span><i></i><small id="pc">0%</small></div><button type="button" class="lb" id="skip">Skip &rsaquo;</button></div>
@@ -195,12 +213,13 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
    <p id="fs" role="status"></p>
   </form>
  </div>
+ <h2 class="cme">Contact Me</h2>
  <div class="cbox">
   <img class="cpic" src="assets/img/contact.jpg" onerror="this.onerror=null;this.src='assets/img/about.jpg'" alt="Shine R Mathew" width="220" height="220" loading="lazy">
  <ul class="cl">
-  <li><a href="mailto:shinermathew@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></i> shinermathew@gmail.com</a></li>
+  <li><a href="mailto:shinermathew@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></i> Gmail</a></li>
   <li><a href="https://wa.me/qr/SHQGJUVGO2W3H1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4.2A8 8 0 1 1 8.5 19z"/></svg></i> WhatsApp</a></li>
-  <li><a href="https://www.instagram.com/iam.sh1ne"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></i> @iam.sh1ne</a></li>
+  <li><a href="https://www.instagram.com/iam.sh1ne"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg></i> Instagram</a></li>
   <li><a href="https://t.me/SRMMODZ"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2.5L12 20l3.2-4.8L19.5 19z"/></svg></i> Telegram</a></li>
   <li><a href="https://github.com/scilentwacher"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></i> GitHub</a></li>
  </ul>
@@ -220,6 +239,12 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 <script>
 /* hide floating buttons while THANK YOU is on screen */
 if('IntersectionObserver' in window){var t=document.querySelector('#thanks .tyw');if(t)new IntersectionObserver(function(e){var d=document.querySelector('.lkd');if(d)d.classList.toggle('away',e[0].isIntersecting)}).observe(t)}
+</script>
+<script>
+(function(){var b=document.querySelector('.cbox');if(!b)return;
+if('IntersectionObserver' in window){b.classList.add('anim');new IntersectionObserver(function(e){b.classList.toggle('in',e[0].isIntersecting)},{threshold:.25}).observe(b)}
+b.querySelectorAll('.cl a').forEach(function(a){var off=function(){setTimeout(function(){a.classList.remove('hit')},250)};
+a.addEventListener('touchstart',function(){a.classList.add('hit')},{passive:true});a.addEventListener('touchend',off);a.addEventListener('touchcancel',off)})})();
 </script>
 </body>
 </html>
