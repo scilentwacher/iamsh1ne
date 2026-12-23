@@ -671,3 +671,9 @@ html.iw .lkd{display:none}
 .lka button+button{background:var(--s2,#fff);color:var(--ink)}
 @media(min-width:700px){.lks{align-items:center}.lkx{border-bottom:var(--bw,3px) solid var(--line);border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.lkd .lkb,.lkd .lkh,.lkx{animation:none}}
+
+/* fix: solid header so content doesn't show through the menu */
+header{background:var(--bg)!important;border-bottom:1px solid var(--line)}
+html{scroll-padding-top:7rem}
+.lkd{transition:opacity .25s,visibility .25s}
+.lkd.away{opacity:0;visibility:hidden}
