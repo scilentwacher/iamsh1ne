@@ -26,7 +26,7 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 .cbox .cl li i{flex:none;width:36px;height:36px}
 </style>
 <style>
-.cme{text-align:center;margin:2.5rem 0 1rem;font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,3rem)}
+.cme{text-align:left;margin-top:2.5rem}
 #contact .cbox{max-width:540px;margin:0 auto;gap:10px}
 #contact .cbox .cl{margin:0}
 .cbox .cpic{border-color:var(--acc);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
@@ -42,6 +42,22 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 .cbox.anim.in li{opacity:1;translate:0 0}
 .cbox.in li:nth-child(2){transition-delay:.1s}.cbox.in li:nth-child(3){transition-delay:.2s}.cbox.in li:nth-child(4){transition-delay:.3s}.cbox.in li:nth-child(5){transition-delay:.4s}
 @media(prefers-reduced-motion:reduce){.cbox.anim li{opacity:1;translate:0 0}.cbox *{transition:none!important}}
+</style>
+<style>
+/* half-circle contact layout */
+#contact .cbox{display:block;position:relative;width:310px;height:280px;margin:0 auto}
+#contact .cbox::before{content:'';position:absolute;left:-65px;top:10px;width:260px;height:260px;box-sizing:border-box;border:2px dashed var(--acc);border-radius:50%;clip-path:inset(0 0 0 50%);opacity:.6}
+#contact .cbox .cpic{position:absolute;left:0;top:75px;width:130px;height:130px}
+#contact .cbox .cl{display:block;position:static;margin:0}
+#contact .cbox .cl li{position:absolute;padding:0;white-space:nowrap}
+#contact .cbox .cl li:nth-child(1){left:104px;top:4px}
+#contact .cbox .cl li:nth-child(2){left:161px;top:62px}
+#contact .cbox .cl li:nth-child(3){left:175px;top:120px}
+#contact .cbox .cl li:nth-child(4){left:161px;top:178px}
+#contact .cbox .cl li:nth-child(5){left:104px;top:236px}
+#contact .cbox .cl a{height:40px;gap:8px;font-size:.9rem;overflow-wrap:normal;word-break:normal}
+#contact .cbox .cl i{width:40px;height:40px;box-sizing:border-box;border-radius:50%!important;background:var(--bg)}
+@media(max-width:339px){#contact .cbox{zoom:.88}}
 </style>
 </head>
 <body>
