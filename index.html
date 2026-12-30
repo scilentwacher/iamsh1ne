@@ -29,7 +29,7 @@ if(window===window.top&&innerWidth>=700){
 </script>
 <script>try{if(sessionStorage.seen){document.documentElement.className='seen'}else{sessionStorage.seen=1;document.documentElement.className='iw';setTimeout(function(){document.documentElement.classList.remove('iw')},16000)}}catch(e){}
 try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|cine)$/.test(th))document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 <style>
 .cbox{display:flex;align-items:center;gap:14px;min-width:0}
 .cbox .cpic{flex:none;width:clamp(104px,30vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #5aa9ff;padding:4px;box-sizing:border-box;box-shadow:0 8px 28px rgba(90,169,255,.25)}
@@ -80,13 +80,15 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="toon" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.45"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncG type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncB type="discrete" tableValues="0 .22 .44 .66 .88 1"/></feComponentTransfer></filter></svg>
 <div id="bar"></div>
 <header class="rh"><div class="pill">
-<a href="#top" class="av" aria-label="Shine R Mathew, back to top"><img src="assets/img/avatar.jpg" alt="" width="52" height="52"><i></i></a>
+<a href="#top" class="hav" aria-label="Shine R Mathew, back to top"><img src="assets/img/avatar.jpg" alt="" width="52" height="52"><i></i></a>
 <button type="button" id="rt" aria-label="Change theme">&#9680; Theme</button>
 <button type="button" id="rm" aria-label="Menu" aria-expanded="false">&#9776;</button>
 <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#play">Play</a><a href="#gossip">Gossip</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
 <section class="hero" id="top">
+ <div class="art" id="art"><canvas id="orb" aria-hidden="true"></canvas><img class="me" id="me" src="assets/img/hero.jpg" alt="Shine R Mathew" width="640" height="800" fetchpriority="high"><div class="mon"><div class="tools"><button type="button" class="tb" id="thb" aria-label="Change colour theme"><i></i><span id="thn">Sunny</span></button><button type="button" class="tb" id="rpb">Replay</button><button type="button" class="tb" id="pab" aria-haspopup="dialog">Jump</button></div><span class="hr" id="hrb">♥ <b id="hr">72</b> bpm</span></div><div class="pt">PT · SHINE R MATHEW · BUILDING</div><canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="swap" id="swap">Show photo</button></div>
+
  <div class="stk s1" aria-hidden="true">+</div><div class="stk s2" aria-hidden="true">&lt;/&gt;</div><div class="stk s3" aria-hidden="true">JS</div><div class="stk s4" aria-hidden="true">AI</div><div class="stk s5" aria-hidden="true">&#128161;</div>
  <div class="ghost" aria-hidden="true">PORTFOLIO</div>
  <div class="wrap">
@@ -227,8 +229,6 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
   <div class="meta"><span>Moves: <b id="mmv">0</b></span><span>Best: <b id="mbt">-</b></span><button type="button" id="mre">Shuffle again</button></div>
   <p id="mm" class="gm" role="status"></p>
  </div>
-<h3 class="dp">Dot portrait</h3>
- <div class="art" id="art"><canvas id="orb" aria-hidden="true"></canvas><img class="me" id="me" src="assets/img/hero.jpg" alt="Shine R Mathew" width="640" height="800" fetchpriority="high"><div class="mon"><div class="tools"><button type="button" class="tb" id="thb" aria-label="Change colour theme"><i></i><span id="thn">Sunny</span></button><button type="button" class="tb" id="rpb">Replay</button><button type="button" class="tb" id="pab" aria-haspopup="dialog">Jump</button></div><span class="hr" id="hrb">♥ <b id="hr">72</b> bpm</span></div><div class="pt">PT · SHINE R MATHEW · BUILDING</div><canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="swap" id="swap">Show photo</button></div>
 </div></section>
 
 <section id="gossip"><div class="wrap">
