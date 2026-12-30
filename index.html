@@ -29,7 +29,7 @@ if(window===window.top&&innerWidth>=700){
 </script>
 <script>try{if(sessionStorage.seen){document.documentElement.className='seen'}else{sessionStorage.seen=1;document.documentElement.className='iw';setTimeout(function(){document.documentElement.classList.remove('iw')},16000)}}catch(e){}
 try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|cine)$/.test(th))document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <style>
 .cbox{display:flex;align-items:center;gap:14px;min-width:0}
 .cbox .cpic{flex:none;width:clamp(104px,30vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #5aa9ff;padding:4px;box-sizing:border-box;box-shadow:0 8px 28px rgba(90,169,255,.25)}
@@ -79,14 +79,16 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="toon" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.45"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncG type="discrete" tableValues="0 .22 .44 .66 .88 1"/><feFuncB type="discrete" tableValues="0 .22 .44 .66 .88 1"/></feComponentTransfer></filter></svg>
 <div id="bar"></div>
-<header><div class="wrap"><b>Shine R Mathew</b>
-<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#play">Play</a><a href="#gossip">Gossip</a><a href="#contact">Contact</a></nav></div></header>
+<header class="rh"><div class="pill">
+<a href="#top" class="av" aria-label="Shine R Mathew, back to top"><img src="assets/img/avatar.jpg" alt="" width="52" height="52"><i></i></a>
+<button type="button" id="rt" aria-label="Change theme">&#9680; Theme</button>
+<button type="button" id="rm" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#play">Play</a><a href="#gossip">Gossip</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
-<section class="hero">
+<section class="hero" id="top">
  <div class="stk s1" aria-hidden="true">+</div><div class="stk s2" aria-hidden="true">&lt;/&gt;</div><div class="stk s3" aria-hidden="true">JS</div><div class="stk s4" aria-hidden="true">AI</div><div class="stk s5" aria-hidden="true">&#128161;</div>
  <div class="ghost" aria-hidden="true">PORTFOLIO</div>
- <div class="art" id="art"><canvas id="orb" aria-hidden="true"></canvas><img class="me" id="me" src="assets/img/hero.jpg" alt="Shine R Mathew" width="640" height="800" fetchpriority="high"><div class="mon"><div class="tools"><button type="button" class="tb" id="thb" aria-label="Change colour theme"><i></i><span id="thn">Sunny</span></button><button type="button" class="tb" id="rpb">Replay</button><button type="button" class="tb" id="pab" aria-haspopup="dialog">Jump</button></div><span class="hr" id="hrb">♥ <b id="hr">72</b> bpm</span></div><div class="pt">PT · SHINE R MATHEW · BUILDING</div><canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="swap" id="swap">Show photo</button></div>
  <div class="wrap">
   <div class="welc"><span>Welcome to my</span><b>Portfolio.</b></div>
   <span class="badge"><i></i>Open to projects and collaborations</span>
@@ -96,15 +98,36 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
  </div>
 </section>
 
+<div class="wrap intro">
+<figure class="shot"><img src="assets/img/intro.jpg" alt="Shine R Mathew in a purple kurta" width="900" height="1125"><figcaption><b>Shine R Mathew</b>Developer and creator</figcaption></figure>
+<div class="loc"><span>Based in</span><b>Kollam, Kerala</b><time id="ist"></time></div>
+</div>
+<h2 class="tk">Toolkit</h2>
 <div class="peekwrap" aria-hidden="true"><svg class="peek" viewBox="0 0 140 110"><g stroke="#161616" stroke-width="4" stroke-linejoin="round"><path d="M24 78C12 34 38 4 72 6c34-2 58 28 46 72z" fill="#161616"/><path d="M30 80c0-30 18-38 41-38s41 8 41 38v30H30z" fill="#F2B27A"/><path d="M26 66c14-28 34-12 46-28 12 16 34-2 44 28-14-10-30-8-44-22-14 14-30 12-46 22z" fill="#161616"/><circle cx="54" cy="76" r="12" fill="#fff"/><circle cx="90" cy="76" r="12" fill="#fff"/></g><circle class="pu" cx="54" cy="76" r="5.5" fill="#161616"/><circle class="pu" cx="90" cy="76" r="5.5" fill="#161616"/><path d="M40 62l22 6M104 62l-22 6" stroke="#161616" stroke-width="5" stroke-linecap="round"/><g fill="#F2B27A" stroke="#161616" stroke-width="4"><rect x="10" y="92" width="14" height="24" rx="7"/><rect x="26" y="96" width="14" height="22" rx="7"/><rect x="42" y="98" width="14" height="20" rx="7"/><rect x="88" y="98" width="14" height="20" rx="7"/><rect x="104" y="96" width="14" height="22" rx="7"/><rect x="120" y="92" width="14" height="24" rx="7"/></g></svg></div>
-<div class="tick" aria-hidden="true"><div class="track" id="track"><span>Websites</span><span>AI tools</span><span>Prompt design</span><span>AI video</span><span>Telegram bots</span><span>App experiments</span></div></div>
+<div class="tick" aria-hidden="true"><div class="track" id="track"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>Netlify</span><span>Generative AI</span><span>Prompt design</span><span>Telegram bots</span><span>AI video</span></div></div>
 
+<section id="projects"><div class="wrap">
+ <h2 class="rv"><span>Problems I’ve untangled</span></h2>
+ <div class="cards">
+  <a class="card tilt" href="https://scilentwacher.github.io/rosiee-ai/"><div class="vis v1"><b>Rosiee AI</b></div><div class="cb"><div class="nm"><span>01</span><span class="chips"><em>AI</em><em>Assistant</em></span></div><h3>Rosiee AI</h3><div class="sb"><p>A free AI assistant built entirely on a phone, since upgraded into a mini-Jarvis style helper.</p></div><span class="tag">Live · Open chat ↗</span></div></a>
+  <a class="card tilt" href="https://srivo.netlify.app"><div class="vis v2"><b>SRIVO</b></div><div class="cb"><div class="nm"><span>02</span><span class="chips"><em>Web</em><em>E-commerce</em></span></div><h3>SRIVO</h3><div class="sb"><p>An online watch store for college students, with free shipping in Kerala and an owner login to manage products.</p></div><span class="tag">Live · Visit store ↗</span></div></a>
+  <a class="card tilt" href="https://t.me/SRMMODZ"><div class="vis v3"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="cb"><div class="nm"><span>03</span><span class="chips"><em>Telegram</em><em>Bot</em></span></div><h3>SRM_MODZ</h3><div class="sb"><p>A Telegram bot that recognises a song from a single message.</p></div><span class="tag">Live · Open Telegram ↗</span></div></a>
+  <a class="card tilt" href="https://scilentwacher.github.io/karumura/"><div class="vis v2" style="background:linear-gradient(135deg,#050e09,#0f3a24 60%,#c9a24a)"><b>Karumura</b></div><div class="cb"><div class="nm"><span>04</span><span class="chips"><em>Web</em><em>Concept</em></span></div><h3>Karumura</h3><div class="sb"><p>A concept brand site for Kerala cold brew and banana chips, with scroll storytelling, a combo builder and a demo bag.</p></div><span class="tag">Live · Concept demo ↗</span></div></a>
+  <a class="card tilt" href="https://scilentwacher.github.io/cadbury-/"><div class="vis v1" style="background:linear-gradient(135deg,#2a0a5e,#4b1a9c 60%,#e8c34a)"><b>Cadbury</b></div><div class="cb"><div class="nm"><span>05</span><span class="chips"><em>Web</em><em>Fan concept</em></span></div><h3>Cadbury Collection</h3><div class="sb"><p>An unofficial fan concept with a 28-flavour rack and 3-pack builder. Demo only, no real orders.</p></div><span class="tag">Live · Fan concept ↗</span></div></a>
+  <a class="card tilt" href="https://scilentwacher.github.io/srm-motors/"><div class="vis v2" style="background:linear-gradient(135deg,#0b3aa8,#2f7cf0 55%,#ff6a3d)"><b>SRM MOTORS</b></div><div class="cb"><div class="nm"><span>06</span><span class="chips"><em>Web</em><em>3D demo</em></span></div><h3>SRM MOTORS</h3><div class="sb"><p>A 3D bus booking demo: step inside the coach, pick a seat and get a sample receipt. No real bookings or payments.</p></div><span class="tag">Live · Try the demo ↗</span></div></a>
+  <a class="card tilt" href="https://scilentwacher.github.io/sh1ne-cinemas/"><div class="vis v2" style="background:linear-gradient(135deg,#14060a,#6d0f22 58%,#e3a82b)"><b>SH1NE Cinemas</b></div><div class="cb"><div class="nm"><span>07</span><span class="chips"><em>Web</em><em>3D demo</em></span></div><h3>SH1NE Cinemas</h3><div class="sb"><p>A 3D cinema booking demo: pick a show, choose seats, preview the screen from your seat and get a sample ticket. No real bookings or payments.</p></div><span class="tag">Live · Try the demo ↗</span></div></a>
+ </div>
+</div></section>
+<section id="how"><div class="wrap">
+ <h2 class="rv"><span>How I work</span></h2>
+ <ol class="how"><li><b>Understand</b>Find what the site has to do.</li><li><b>Sketch</b>Plan the phone layout first.</li><li><b>Build</b>Code it, with AI where it helps.</li><li><b>Test</b>Try it, fix it, ship it.</li></ol>
+</div></section>
 <section id="about"><div class="wrap about">
- <div class="photo rv-photo" id="photo"><img src="assets/img/about.jpg" alt="Shine R Mathew standing in front of a garden sculpture" width="720" height="900" loading="lazy"><div class="pix" id="pix"></div></div>
+ <div class="photo rv-photo" id="photo"><img src="assets/img/about-new.jpg" alt="Shine R Mathew in a navy shirt by a railing" width="720" height="900" loading="lazy"><div class="pix" id="pix"></div></div>
  <div>
   <h2 class="rv"><span>About me</span></h2>
-  <p>Coding is what I enjoy most. I work on websites, apps, bots, AI tools and prompt design.</p>
-  <p>I learn by building real projects and improving them with each version.</p>
+  <p>I’m a developer and creator from Kollam. I make websites, Telegram bots and AI tools.</p>
+  <p>I learn by building real projects and improving each version.</p>
  </div>
 </div></section>
 
@@ -118,23 +141,14 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
   <div><h3>Telegram bots</h3><p>Small tools that do one useful thing, like identifying a song.</p></div>
   <div><h3>App experiments</h3><p>App ideas, coding, and taking apps apart to see how they work.</p></div>
  </div>
- <div class="es">
-  <div><h3>Education</h3><p><b>B.Sc. Nursing</b><br>CSI CON Karakonam · 8th semester</p></div>
-  <div><h3>Skills</h3><div class="sk"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Mobile-first design</span><span>Telegram bots</span><span>Generative AI</span><span>Prompt design</span><span>AI video</span><span>Netlify</span><span>GitHub Pages</span></div></div>
+ <div class="es"><div><h3>Skills</h3><div class="sk"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Mobile-first design</span><span>Telegram bots</span><span>Generative AI</span><span>Prompt design</span><span>AI video</span><span>Netlify</span><span>GitHub Pages</span></div></div>
  </div>
 </div></section>
 
-<section id="projects"><div class="wrap">
- <h2 class="rv"><span>My projects</span></h2>
- <div class="cards">
-  <a class="card tilt" href="https://scilentwacher.github.io/rosiee-ai/"><div class="vis v1"><b>Rosiee AI</b></div><div class="cb"><div class="nm"><span>01</span><span class="chips"><em>AI</em><em>Assistant</em></span></div><h3>Rosiee AI</h3><div class="sb"><p>A free AI assistant built entirely on a phone, since upgraded into a mini-Jarvis style helper.</p></div><span class="tag">Live · Open chat ↗</span></div></a>
-  <a class="card tilt" href="https://srivo.netlify.app"><div class="vis v2"><b>SRIVO</b></div><div class="cb"><div class="nm"><span>02</span><span class="chips"><em>Web</em><em>E-commerce</em></span></div><h3>SRIVO</h3><div class="sb"><p>An online watch store for college students, with free shipping in Kerala and an owner login to manage products.</p></div><span class="tag">Live · Visit store ↗</span></div></a>
-  <a class="card tilt" href="https://t.me/SRMMODZ"><div class="vis v3"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="cb"><div class="nm"><span>03</span><span class="chips"><em>Telegram</em><em>Bot</em></span></div><h3>SRM_MODZ</h3><div class="sb"><p>A Telegram bot that recognises a song from a single message.</p></div><span class="tag">Live · Open Telegram ↗</span></div></a>
-  <a class="card tilt" href="https://scilentwacher.github.io/karumura/"><div class="vis v2" style="background:linear-gradient(135deg,#050e09,#0f3a24 60%,#c9a24a)"><b>Karumura</b></div><div class="cb"><div class="nm"><span>04</span><span class="chips"><em>Web</em><em>Concept</em></span></div><h3>Karumura</h3><div class="sb"><p>A concept brand site for Kerala cold brew and banana chips, with scroll storytelling, a combo builder and a demo bag.</p></div><span class="tag">Live · Concept demo ↗</span></div></a>
-  <a class="card tilt" href="https://scilentwacher.github.io/cadbury-/"><div class="vis v1" style="background:linear-gradient(135deg,#2a0a5e,#4b1a9c 60%,#e8c34a)"><b>Cadbury</b></div><div class="cb"><div class="nm"><span>05</span><span class="chips"><em>Web</em><em>Fan concept</em></span></div><h3>Cadbury Collection</h3><div class="sb"><p>An unofficial fan concept with a 28-flavour rack and 3-pack builder. Demo only, no real orders.</p></div><span class="tag">Live · Fan concept ↗</span></div></a>
-  <a class="card tilt" href="https://scilentwacher.github.io/srm-motors/"><div class="vis v2" style="background:linear-gradient(135deg,#0b3aa8,#2f7cf0 55%,#ff6a3d)"><b>SRM MOTORS</b></div><div class="cb"><div class="nm"><span>06</span><span class="chips"><em>Web</em><em>3D demo</em></span></div><h3>SRM MOTORS</h3><div class="sb"><p>A 3D bus booking demo: step inside the coach, pick a seat and get a sample receipt. No real bookings or payments.</p></div><span class="tag">Live · Try the demo ↗</span></div></a>
-  <a class="card tilt" href="https://scilentwacher.github.io/sh1ne-cinemas/"><div class="vis v2" style="background:linear-gradient(135deg,#14060a,#6d0f22 58%,#e3a82b)"><b>SH1NE Cinemas</b></div><div class="cb"><div class="nm"><span>07</span><span class="chips"><em>Web</em><em>3D demo</em></span></div><h3>SH1NE Cinemas</h3><div class="sb"><p>A 3D cinema booking demo: pick a show, choose seats, preview the screen from your seat and get a sample ticket. No real bookings or payments.</p></div><span class="tag">Live · Try the demo ↗</span></div></a>
- </div>
+<section id="experience"><div class="wrap">
+ <h2 class="rv"><span>Experience</span></h2>
+ <ol class="tl"><li><small>Independent work</small><h3>Web and bot projects</h3><p>Built websites, demo stores, an AI assistant and a Telegram bot.</p></li>
+ <li><small>2022 batch, 4-year course</small><h3>B.Sc. Nursing</h3><p>CSI College of Nursing, Karakonam, Thiruvananthapuram.</p></li></ol>
 </div></section>
 
 <section><div class="wrap">
@@ -213,6 +227,8 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
   <div class="meta"><span>Moves: <b id="mmv">0</b></span><span>Best: <b id="mbt">-</b></span><button type="button" id="mre">Shuffle again</button></div>
   <p id="mm" class="gm" role="status"></p>
  </div>
+<h3 class="dp">Dot portrait</h3>
+ <div class="art" id="art"><canvas id="orb" aria-hidden="true"></canvas><img class="me" id="me" src="assets/img/hero.jpg" alt="Shine R Mathew" width="640" height="800" fetchpriority="high"><div class="mon"><div class="tools"><button type="button" class="tb" id="thb" aria-label="Change colour theme"><i></i><span id="thn">Sunny</span></button><button type="button" class="tb" id="rpb">Replay</button><button type="button" class="tb" id="pab" aria-haspopup="dialog">Jump</button></div><span class="hr" id="hrb">♥ <b id="hr">72</b> bpm</span></div><div class="pt">PT · SHINE R MATHEW · BUILDING</div><canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="swap" id="swap">Show photo</button></div>
 </div></section>
 
 <section id="gossip"><div class="wrap">
@@ -277,5 +293,11 @@ if('IntersectionObserver' in window){b.classList.add('anim');new IntersectionObs
 b.querySelectorAll('.cl a').forEach(function(a){var off=function(){setTimeout(function(){a.classList.remove('hit')},250)};
 a.addEventListener('touchstart',function(){a.classList.add('hit')},{passive:true});a.addEventListener('touchend',off);a.addEventListener('touchcancel',off)})})();
 </script>
+<script>(function(){var $=function(i){return document.getElementById(i)},h=document.querySelector('.rh'),m=$('rm');
+$('rt').onclick=function(){var b=$('thb');if(b)b.click()};
+function set(o){h.classList.toggle('open',o);m.setAttribute('aria-expanded',o)}
+m.onclick=function(){set(!h.classList.contains('open'))};
+h.querySelector('nav').onclick=function(){set(false)};
+function t(){$('ist').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'}t();setInterval(t,30000)})()</script>
 </body>
 </html>
