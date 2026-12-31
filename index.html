@@ -73,6 +73,47 @@ try{var th=localStorage.getItem('theme');if(/^(phosphor|paper|neon|noir|velvet|c
 </style>
 <style>@media(max-width:345px){header nav{flex-wrap:wrap}}</style>
 <style>.cb .sb p{display:block!important}</style>
+<style>
+/* 2026-12 layout update */
+header.rh{background:none!important;border:0;padding:.5rem .8rem}
+.pill{max-width:40rem;margin:auto;display:flex;align-items:center;gap:.5rem;position:relative;background:var(--s1,var(--surf));border:2px solid var(--ink);border-radius:99px;padding:.25rem .35rem;box-shadow:2px 2px 0 var(--ink)}
+.pill .hav{position:relative;margin-right:auto;line-height:0}.hav img{width:34px;height:34px;border-radius:50%;border:2px solid var(--acc)}
+.hav i{position:absolute;right:-1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#2fc45a;border:2px solid var(--ink)}
+.pill button{font:600 .95rem var(--body);color:var(--ink);background:var(--s2,var(--y));border:2px solid var(--ink);border-radius:99px;min-height:36px;padding:0 .8rem;cursor:pointer}
+.pill nav{display:none;position:absolute;right:0;top:calc(100% + .6rem);flex-direction:column;background:var(--s1,var(--surf));border:3px solid var(--ink);border-radius:18px;padding:.6rem}
+.rh.open nav{display:flex}
+.hero{min-height:0;padding-top:4.5rem;padding-bottom:2.5rem}
+.intro{display:grid;gap:1.25rem;padding-bottom:3rem}
+.shot{position:relative;margin:0;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{position:absolute;inset:auto 0 0;padding:3rem 1.2rem 1rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.shot b{display:block;font:400 1.6rem var(--display)}
+.loc{border:3px solid var(--ink);border-radius:20px;background:var(--s1,var(--surf));padding:1rem 1.2rem;display:flex;flex-direction:column}.loc b{font:400 1.7rem var(--display)}.loc time{align-self:flex-end}
+@media(min-width:760px){.intro{grid-template-columns:3fr 2fr;align-items:end}}
+.tk{text-align:center;font-size:1.6rem;margin-bottom:.5rem}
+#projects .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.8rem}
+#projects .card{display:flex;flex-direction:column-reverse;justify-content:flex-end;rotate:none}
+#projects .card .cb{position:relative;padding-right:4.2rem}
+#projects .card .cb::after{content:'\2197';position:absolute;right:1rem;top:1rem;width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--s1,var(--surf));color:var(--ink);font-size:1.3rem}
+#projects .card .vis{margin:0 .8rem .8rem;border:2px solid var(--ink);border-radius:14px;min-height:11rem}
+#projects .card:active .cb::after{transform:scale(.9)}
+.how,.tl{list-style:none;padding:0;display:grid;gap:1rem}
+.how{counter-reset:h;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+.how li{counter-increment:h;border:3px solid var(--ink);border-radius:18px;background:var(--s1,var(--surf));padding:1rem}
+.how li::before{content:counter(h);font:400 2rem var(--display);color:var(--acc)}.how b{display:block;font:400 1.25rem var(--display)}
+.tl li{position:relative;border-left:4px solid var(--acc);padding:0 0 .5rem 1.2rem}
+.tl li::before{content:'';position:absolute;left:-10px;top:.3rem;width:16px;height:16px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+.dp{margin:3rem 0 1rem;text-align:center}
+.hero .art{height:min(62svh,520px);min-height:360px;flex:none;margin:0 1rem 2rem}
+
+/* blend header and cards with the active theme */
+.pill,html[data-theme] .pill,html[data-theme] .loc,.loc{background:var(--s1,var(--surf));color:var(--ink);border:1px solid var(--line,rgba(127,127,127,.35));box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pill{width:fit-content;gap:.6rem}
+.pill .hav{margin-right:1.5rem}
+.pill button,html[data-theme] .pill button{background:var(--s2,transparent);color:var(--ink);border:1px solid var(--line,rgba(127,127,127,.35))}
+html[data-theme] .pill nav,.pill nav{background:var(--s1,var(--surf));border:1px solid var(--line,rgba(127,127,127,.35))}
+.shot,.how li{border:1px solid var(--line,rgba(127,127,127,.35));box-shadow:0 12px 32px rgba(0,0,0,.3)}
+html[data-theme] .how li{background:var(--s1)}
+</style>
 </head>
 <body>
 <div id="loader" class="vid"><video id="iv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline preload="none"></video><script>if(document.documentElement.classList.contains('iw'))document.getElementById('iv').preload='auto'</script><canvas id="ia" width="480" height="854" aria-hidden="true" hidden></canvas><div class="lt"><span>Shine R Mathew</span><i></i><small id="pc">0%</small></div><button type="button" class="lb" id="skip">Skip &rsaquo;</button></div>
